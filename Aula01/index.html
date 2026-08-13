@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal de Ciência da Computação para iniciantes: conceitos, trilhas de estudo, glossário e quiz.">
+  <title>CompCiência — Portal de Ciência da Computação para Iniciantes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho" id="topo">
+    <div class="container cabecalho__inner">
+      <a class="logo" href="#topo">
+        <span class="logo__marca">&lt;/&gt;</span>
+        <span class="logo__texto">Comp<strong>Ciência</strong></span>
+      </a>
+
+      <button class="menu-botao" id="menuBotao" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu de navegação">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="Navegação principal">
+        <ul class="menu__lista">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#topicos">Tópicos</a></li>
+          <li><a href="#trilha">Trilha</a></li>
+          <li><a href="#glossario">Glossário</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <button class="tema-botao" id="temaBotao" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span id="temaIcone">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio">
+      <div class="container hero__inner">
+        <div class="hero__texto">
+          <p class="hero__tag">Comece do zero, sem medo</p>
+          <h1 class="hero__titulo">
+            Entenda <span class="destaque">Ciência da Computação</span> de um jeito simples
+          </h1>
+          <p class="hero__descricao">
+            Algoritmos, lógica de programação, estruturas de dados e redes explicados
+            com linguagem acessível para quem está começando agora.
+          </p>
+          <div class="hero__acoes">
+            <a class="botao botao--primario" href="#topicos">Explorar tópicos</a>
+            <a class="botao botao--secundario" href="#quiz">Testar conhecimento</a>
+          </div>
+
+          <dl class="hero__numeros">
+            <div>
+              <dt>Tópicos</dt>
+              <dd data-contador="8">0</dd>
+            </div>
+            <div>
+              <dt>Termos no glossário</dt>
+              <dd data-contador="12">0</dd>
+            </div>
+            <div>
+              <dt>Etapas na trilha</dt>
+              <dd data-contador="5">0</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__arte" aria-hidden="true">
+          <pre class="codigo-card"><code><span class="c-key">function</span> <span class="c-fn">aprender</span>(assunto) {
+  <span class="c-key">let</span> progresso = <span class="c-num">0</span>;
+  <span class="c-key">while</span> (progresso &lt; <span class="c-num">100</span>) {
+    estudar(assunto);
+    praticar(assunto);
+    progresso += <span class="c-num">10</span>;
+  }
+  <span class="c-key">return</span> <span class="c-str">"você consegue!"</span>;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TÓPICOS ================= -->
+    <section class="secao" id="topicos">
+      <div class="container">
+        <header class="secao__cabecalho">
+          <h2 class="secao__titulo">Tópicos fundamentais</h2>
+          <p class="secao__subtitulo">
+            Os pilares que todo iniciante precisa conhecer. Filtre por área ou pesquise pelo nome.
+          </p>
+        </header>
+
+        <div class="controles">
+          <label class="busca">
+            <span class="sr-only">Buscar tópico</span>
+            <input type="search" id="buscaTopico" placeholder="Buscar tópico..." autocomplete="off">
+          </label>
+
+          <div class="filtros" role="group" aria-label="Filtrar por categoria">
+            <button class="filtro filtro--ativo" data-filtro="todos">Todos</button>
+            <button class="filtro" data-filtro="fundamentos">Fundamentos</button>
+            <button class="filtro" data-filtro="programacao">Programação</button>
+            <button class="filtro" data-filtro="sistemas">Sistemas</button>
+            <button class="filtro" data-filtro="dados">Dados</button>
+          </div>
+        </div>
+
+        <div class="cards" id="listaTopicos">
+          <!-- Cards inseridos via JavaScript (js/dados.js + js/main.js) -->
+        </div>
+
+        <p class="sem-resultado" id="semResultado" hidden>
+          Nenhum tópico encontrado. Tente outra busca.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= TRILHA ================= -->
+    <section class="secao secao--alt" id="trilha">
+      <div class="container">
+        <header class="secao__cabecalho">
+          <h2 class="secao__titulo">Trilha de estudos</h2>
+          <p class="secao__subtitulo">Uma ordem sugerida para os primeiros meses.</p>
+        </header>
+
+        <ol class="trilha">
+          <li class="trilha__item">
+            <span class="trilha__numero">1</span>
+            <div class="trilha__conteudo">
+              <h3>Lógica de programação</h3>
+              <p>Variáveis, condicionais, laços de repetição e funções. A base de tudo.</p>
+              <span class="etiqueta">2 a 4 semanas</span>
+            </div>
+          </li>
+          <li class="trilha__item">
+            <span class="trilha__numero">2</span>
+            <div class="trilha__conteudo">
+              <h3>Uma linguagem de programação</h3>
+              <p>Escolha uma (Python ou JavaScript são ótimas) e pratique com projetos pequenos.</p>
+              <span class="etiqueta">1 a 2 meses</span>
+            </div>
+          </li>
+          <li class="trilha__item">
+            <span class="trilha__numero">3</span>
+            <div class="trilha__conteudo">
+              <h3>Estruturas de dados e algoritmos</h3>
+              <p>Listas, pilhas, filas, árvores, busca e ordenação. Aqui o raciocínio ganha força.</p>
+              <span class="etiqueta">2 a 3 meses</span>
+            </div>
+          </li>
+          <li class="trilha__item">
+            <span class="trilha__numero">4</span>
+            <div class="trilha__conteudo">
+              <h3>Sistemas, redes e banco de dados</h3>
+              <p>Como o computador executa seu código e como as máquinas conversam entre si.</p>
+              <span class="etiqueta">2 meses</span>
+            </div>
+          </li>
+          <li class="trilha__item">
+            <span class="trilha__numero">5</span>
+            <div class="trilha__conteudo">
+              <h3>Projetos e especialização</h3>
+              <p>Web, dados, mobile ou IA: construa um portfólio com o que você mais gostou.</p>
+              <span class="etiqueta">Contínuo</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= GLOSSÁRIO ================= -->
+    <section class="secao" id="glossario">
+      <div class="container">
+        <header class="secao__cabecalho">
+          <h2 class="secao__titulo">Glossário</h2>
+          <p class="secao__subtitulo">Clique em um termo para ver a explicação.</p>
+        </header>
+
+        <div class="glossario" id="listaGlossario">
+          <!-- Itens inseridos via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="secao secao--alt" id="quiz">
+      <div class="container container--estreito">
+        <header class="secao__cabecalho">
+          <h2 class="secao__titulo">Quiz rápido</h2>
+          <p class="secao__subtitulo">Cinco perguntas para revisar o que você aprendeu.</p>
+        </header>
+
+        <div class="quiz" id="quizCaixa">
+          <div class="quiz__topo">
+            <span id="quizProgresso">Pergunta 1 de 5</span>
+            <div class="quiz__barra"><div class="quiz__barra-preenchida" id="quizBarra"></div></div>
+          </div>
+
+          <h3 class="quiz__pergunta" id="quizPergunta">Carregando...</h3>
+          <div class="quiz__alternativas" id="quizAlternativas"></div>
+          <p class="quiz__feedback" id="quizFeedback" role="status" aria-live="polite"></p>
+
+          <button class="botao botao--primario" id="quizProximo" disabled>Próxima</button>
+        </div>
+
+        <div class="quiz-resultado" id="quizResultado" hidden>
+          <h3 id="quizNota">Você acertou 0 de 5</h3>
+          <p id="quizMensagem"></p>
+          <button class="botao botao--secundario" id="quizReiniciar">Recomeçar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTATO ================= -->
+    <section class="secao" id="contato">
+      <div class="container container--estreito">
+        <header class="secao__cabecalho">
+          <h2 class="secao__titulo">Fale com a gente</h2>
+          <p class="secao__subtitulo">Dúvidas, sugestões de tema ou feedback? Escreva abaixo.</p>
+        </header>
+
+        <form class="formulario" id="formContato" novalidate>
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+            <small class="erro" data-erro="nome"></small>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="voce@email.com" required>
+            <small class="erro" data-erro="email"></small>
+          </div>
+
+          <div class="campo">
+            <label for="assunto">Assunto</label>
+            <select id="assunto" name="assunto">
+              <option value="duvida">Dúvida sobre um tópico</option>
+              <option value="sugestao">Sugestão de conteúdo</option>
+              <option value="erro">Reportar um erro</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem..." required></textarea>
+            <small class="erro" data-erro="mensagem"></small>
+          </div>
+
+          <button type="submit" class="botao botao--primario">Enviar mensagem</button>
+          <p class="form-sucesso" id="formSucesso" role="status" aria-live="polite" hidden>
+            Mensagem enviada com sucesso! Obrigado pelo contato.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__inner">
+      <div>
+        <p class="logo logo--rodape">
+          <span class="logo__marca">&lt;/&gt;</span>
+          <span class="logo__texto">Comp<strong>Ciência</strong></span>
+        </p>
+        <p class="rodape__texto">Portal educativo de Ciência da Computação para iniciantes.</p>
+      </div>
+
+      <nav aria-label="Links do rodapé">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#topicos">Tópicos</a></li>
+          <li><a href="#trilha">Trilha</a></li>
+          <li><a href="#glossario">Glossário</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h4>Sobre</h4>
+        <p class="rodape__texto">
+          Projeto acadêmico da disciplina de Desenvolvimento Web — Aula 01.<br>
+          Feito com HTML, CSS e JavaScript puro.
+        </p>
+      </div>
+    </div>
+    <p class="rodape__creditos">&copy; <span id="ano">2026</span> CompCiência. Todos os direitos reservados.</p>
+  </footer>
+
+  <button class="voltar-topo" id="voltarTopo" aria-label="Voltar ao topo" hidden>↑</button>
+
+  <script src="js/dados.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
